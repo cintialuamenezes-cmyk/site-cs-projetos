@@ -544,6 +544,56 @@
       .strip { gap: 40px; padding: 40px 24px; }
       footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
     }
+
+    /* Badge flutuante — novidade */
+    .novidade-badge {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(201,164,62,.6);
+      animation: novidade-pulse 2.2s ease-in-out infinite, novidade-zoom 2.2s ease-in-out infinite;
+      text-decoration: none;
+      display: block;
+      background: var(--cream);
+    }
+    .novidade-badge img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .novidade-badge::after {
+      content: "novo";
+      position: absolute;
+      top: -6px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    @keyframes novidade-pulse {
+      0%, 100% { box-shadow: 0 4px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(201,164,62,.55); }
+      50%      { box-shadow: 0 4px 18px rgba(0,0,0,.25), 0 0 0 14px rgba(201,164,62,0); }
+    }
+    @keyframes novidade-zoom {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+    .novidade-badge:hover { animation-play-state: paused; transform: scale(1.15); transition: transform .25s ease; }
+    @media (max-width: 640px) {
+      .novidade-badge { width: 66px; height: 66px; right: 16px; bottom: 16px; }
+      .novidade-badge::after { font-size: 8px; padding: 2px 8px; }
+    }
   </style>
 </head>
 <body>
@@ -1029,5 +1079,9 @@
   });
 })();
 </script>
+
+<a href="https://instagram.com/cesprojetos" target="_blank" rel="noopener" class="novidade-badge" aria-label="Novidade chegando — veja no Instagram">
+  <img src="novidade-ampulheta.jpeg" alt="Novidade chegando">
+</a>
 </body>
 </html>
