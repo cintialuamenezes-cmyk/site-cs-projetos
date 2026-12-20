@@ -662,6 +662,46 @@
     .novidade-badge.badge-2027 { bottom: 126px; animation-delay: 1.1s; }
     .novidade-badge.badge-2027::after { content: "2027"; }
     @media (max-width: 640px) { .novidade-badge.badge-2027 { bottom: 16px; right: 96px; } }
+    /* Tela de entrada (capa de livro) e música */
+    #entrada { display: none; position: fixed; inset: 0; z-index: 100000; perspective: 2200px; }
+    .com-entrada #entrada { display: block; }
+    .com-entrada body { overflow: hidden; }
+    .entrada-capa { position: absolute; inset: 0; transform-origin: left center; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 38%, #7C2338 0%, #5A1221 48%, #360913 100%); box-shadow: 0 0 80px rgba(0,0,0,.6); transition: transform 1.9s cubic-bezier(.6,.02,.2,1), opacity .5s ease 1.5s; }
+    .entrada-capa::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34px; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.08) 60%, rgba(0,0,0,.35)); }
+    .entrada-moldura { position: absolute; inset: 22px 22px 22px 52px; border: 2px solid #C9A43E; border-radius: 6px; pointer-events: none; }
+    .entrada-moldura::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(232,200,112,.55); border-radius: 3px; }
+    .entrada-centro { position: relative; z-index: 2; padding: 20px 46px 20px 70px; }
+    .entrada-selo { position: relative; width: min(230px, 30vh); aspect-ratio: 1; margin: 0 auto 26px; }
+    .entrada-selo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .entrada-selo img:first-child { animation: entrada-gira 40s linear infinite; }
+    @keyframes entrada-gira { to { transform: rotate(360deg); } }
+    .entrada-centro h2 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 4.6vw, 44px); line-height: 1.25; color: #FFF3DC; margin: 0 auto 30px; max-width: 860px; }
+    .entrada-botao { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .05em; color: #4A0E1B; background: linear-gradient(180deg, #F3DC94, #C9A43E); border: 0; border-radius: 40px; padding: 18px 44px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .25s; }
+    .entrada-botao:hover, .entrada-botao:focus-visible { transform: scale(1.05); }
+    .entrada-muda { display: block; margin: 20px auto 0; background: none; border: 0; color: #EBD8C0; font-family: 'DM Sans', sans-serif; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 8px; }
+    .entrada-po { position: absolute; bottom: -12px; width: 5px; height: 5px; border-radius: 50%; background: #F3DC94; box-shadow: 0 0 10px 2px rgba(243,220,148,.7); opacity: 0; animation: entrada-sobe linear infinite; }
+    @keyframes entrada-sobe { 0% { transform: translate(0,0); opacity: 0; } 15% { opacity: .9; } 70% { opacity: .6; } 100% { transform: translate(40px,-105vh); opacity: 0; } }
+    .entrada-festa { display: none; }
+    .festas .entrada-festa { display: block; }
+    p.entrada-festa { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(38px, 7vw, 68px); line-height: 1.1; color: #F3DC94; margin: 0 0 12px; }
+    .festas .entrada-selo { width: min(180px, 24vh); margin-bottom: 18px; }
+    .festas .entrada-centro h2 { font-size: clamp(21px, 3.2vw, 32px); margin-bottom: 26px; }
+    svg.entrada-festa { position: absolute; left: 0; top: 0; width: 100%; height: 120px; z-index: 3; pointer-events: none; }
+    .luz { animation: luz-pisca 1.8s ease-in-out infinite; }
+    .luz:nth-of-type(3n) { animation-delay: .6s; } .luz:nth-of-type(3n+1) { animation-delay: 1.2s; }
+    @keyframes luz-pisca { 50% { opacity: .35; } }
+    #entrada.abrindo { pointer-events: none; }
+    #entrada.abrindo .entrada-capa { transform: rotateY(-108deg); opacity: 0; }
+    #musica-botao { position: fixed; left: 20px; bottom: 20px; z-index: 998; width: 52px; height: 52px; border-radius: 50%; border: 2px solid #C9A43E; background: #5A1221; color: #F3DC94; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); transition: transform .25s; }
+    #musica-botao:hover { transform: scale(1.1); }
+    #musica-botao::after { content: ""; position: absolute; left: 9px; right: 9px; top: 23px; height: 2px; background: #F3DC94; transform: rotate(-45deg); }
+    #musica-botao.tocando::after { display: none; }
+    #musica-botao.tocando { animation: musica-pulsa 2.4s ease-in-out infinite; }
+    @keyframes musica-pulsa { 50% { box-shadow: 0 4px 16px rgba(0,0,0,.25), 0 0 0 9px rgba(201,164,62,.22); } }
+    @media (max-width: 640px) { #musica-botao { left: 14px; bottom: 16px; width: 46px; height: 46px; font-size: 19px; } #musica-botao::after { top: 20px; left: 8px; right: 8px; } .entrada-moldura { inset: 14px 14px 14px 40px; } .entrada-capa::before { width: 26px; } .entrada-centro { padding: 20px 34px 20px 58px; } }
+    @media (prefers-reduced-motion: reduce) { .luz, .entrada-selo img:first-child, .entrada-po, #musica-botao.tocando { animation: none; } #entrada.abrindo .entrada-capa { transform: none; } }
+
   </style>
 </head>
 <body>
@@ -669,6 +709,29 @@
 <canvas id="grain" aria-hidden="true"></canvas>
 <div class="cursor"     id="cursor"     aria-hidden="true"></div>
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<script>
+/* Roupa de festa: liga sozinha de 1º de dezembro a 6 de janeiro e sai sozinha depois */
+(function(){ var d = new Date(), m = d.getMonth(), f = (m === 11 || (m === 0 && d.getDate() <= 6)) && location.search.indexOf('casa') < 0; if (f) document.documentElement.classList.add('festas'); window.CS_FESTAS = f; })();
+/* A capa aparece uma vez por dia, e nunca para quem chega por um link direto (#livro) */
+(function(){ var v = null; try { v = localStorage.getItem('cs-entrada'); } catch (e) {}
+  if (location.search.indexOf('capa') > -1 || (!location.hash && v !== new Date().toDateString())) document.documentElement.classList.add('com-entrada'); })();
+</script>
+<div id="entrada" role="dialog" aria-modal="true" aria-label="Bem-vindo à C&amp;S Editora">
+  <div class="entrada-capa">
+    <div class="entrada-moldura"></div>
+    <svg class="entrada-festa" id="luzes" aria-hidden="true"></svg>
+    <div class="entrada-centro">
+      <div class="entrada-selo"><img src="selo-anel.png" alt=""><img src="selo-centro.png" alt="C&amp;S Editora: Do infantil ao clássico"></div>
+      <p class="entrada-festa">Boas festas!</p>
+      <h2>Toda memória merece virar história.</h2>
+      <button type="button" class="entrada-botao" id="entrar-com">Abrir o livro</button>
+      <button type="button" class="entrada-muda" id="entrar-sem">entrar sem música</button>
+    </div>
+  </div>
+</div>
+<button type="button" id="musica-botao" aria-label="Ligar a música" aria-pressed="false" title="Música">&#9835;</button>
+<audio id="musica" preload="none" loop></audio>
 
 <nav id="nav">
   <a href="#" class="nav-logo">C&amp;S
@@ -1066,7 +1129,7 @@
       <div class="footer-sub">Projetos Culturais e Literários</div>
     </div>
   </div>
-  <div class="footer-copy">© 2026 C&amp;S Projetos Culturais e Literários. Todos os direitos reservados.</div>
+  <div class="footer-copy">© 2026 C&amp;S Projetos Culturais e Literários. Todos os direitos reservados.<span class="credito-musica" id="credito-musica"></span></div>
 </footer>
 
 <script>
@@ -1200,5 +1263,40 @@
 <a href="#cecilia-sofia-e-o-livro" class="novidade-badge badge-2027" aria-label="Em 2027: Cecília, Sofia e o Livro">
   <img src="trio-mini.jpg" alt="Cecília, Sofia e o Livro">
 </a>
+<script>
+(function(){
+  var raiz = document.documentElement, tela = document.getElementById('entrada'), som = document.getElementById('musica'), bt = document.getElementById('musica-botao');
+  var ALTO = .35, passo = null;
+  som.src = window.CS_FESTAS ? 'musica-festas.m4a' : 'musica-entrada.m4a';
+  function marca(on){ bt.classList.toggle('tocando', on); bt.setAttribute('aria-pressed', on); bt.setAttribute('aria-label', on ? 'Desligar a música' : 'Ligar a música'); }
+  function ligar(){ clearInterval(passo); som.volume = 0; var p = som.play(); marca(true); if (p) p.catch(function(){ marca(false); });
+    passo = setInterval(function(){ som.volume = Math.min(ALTO, som.volume + .0125); if (som.volume >= ALTO) clearInterval(passo); }, 80); }
+  function desligar(){ clearInterval(passo); som.pause(); marca(false); }
+  var cr = document.getElementById('credito-musica');
+  if (cr && window.CS_FESTAS) cr.innerHTML = '<br>Música: “We Wish You a Merry Christmas”, Kevin MacLeod (incompetech.com), licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>';
+  bt.addEventListener('click', function(){ som.paused ? ligar() : desligar(); });
+  var voltar = false;
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) { voltar = !som.paused; if (voltar) som.pause(); } else if (voltar) { som.play(); } });
+  if (!raiz.classList.contains('com-entrada')) { tela.remove(); return; }
+  var capa = tela.querySelector('.entrada-capa');
+  for (var i = 0; i < 26; i++) { var s = document.createElement('span'); s.className = 'entrada-po'; s.style.left = (Math.random() * 100) + '%'; s.style.animationDuration = (9 + Math.random() * 10) + 's'; s.style.animationDelay = (-Math.random() * 18) + 's'; s.style.transformOrigin = 'center'; capa.appendChild(s); }
+  if (window.CS_FESTAS) (function(){
+    var svg = document.getElementById('luzes'), L = window.innerWidth, vao = L < 700 ? 130 : 190, cores = ['#F7B52C','#E8344E','#19A974','#3FA7E0','#FFF3DC'], f = '', l = '', c = 0;
+    for (var x = 0; x < L; x += vao) { f += 'M' + x + ' 8 Q' + (x + vao / 2) + ' 78 ' + (x + vao) + ' 8 ';
+      for (var k = 1; k < 5; k++) { var t = k / 5, px = x + vao * t, py = 8 + 140 * t * (1 - t); l += '<g class="luz"><circle cx="' + px + '" cy="' + (py + 13) + '" r="15" fill="' + cores[c % 5] + '" opacity=".25"/><ellipse cx="' + px + '" cy="' + (py + 13) + '" rx="6" ry="9" fill="' + cores[c % 5] + '"/><rect x="' + (px - 3) + '" y="' + (py) + '" width="6" height="6" fill="#C9A43E"/></g>'; c++; } }
+    svg.innerHTML = '<path d="' + f + '" fill="none" stroke="#2A0710" stroke-width="3"/>' + l;
+  })();
+  function abrir(comSom){
+    try { localStorage.setItem('cs-entrada', new Date().toDateString()); } catch (e) {}
+    if (comSom) ligar();
+    tela.classList.add('abrindo');
+    setTimeout(function(){ raiz.classList.remove('com-entrada'); tela.remove(); }, 2100);
+  }
+  document.getElementById('entrar-com').addEventListener('click', function(){ abrir(true); });
+  document.getElementById('entrar-sem').addEventListener('click', function(){ abrir(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('entrada')) abrir(false); });
+  document.getElementById('entrar-com').focus({ preventScroll: true });
+})();
+</script>
 </body>
 </html>
