@@ -826,7 +826,7 @@
       <p class="trio-sub reveal d1">Os personagens mais amáveis e queridos da C&amp;S</p>
       <p class="trio-frase reveal d2">Em 2027, eles nos darão grandes alegrias e muito conhecimento.</p>
       <p class="trio-texto reveal d2">A Cecília sente. A Sofia pergunta. E o Livro sempre tem alguma coisa a dizer. Juntos, os três transformam o dia a dia em conversa, riso e vontade de ler.</p>
-      <p class="trio-texto reveal d2">Em janeiro tem novidade. Por enquanto, só podemos dizer uma coisa: venha com a gente.</p>
+      <p class="trio-texto reveal d2" id="trio-novidade">Em janeiro tem novidade. Por enquanto, só podemos dizer uma coisa: venha com a gente.</p>
       <a href="https://instagram.com/cesprojetos" target="_blank" rel="noopener" class="trio-botao reveal d3">Acompanhe no Instagram</a>
     </div>
     <img class="trio-img reveal" src="trio-2027.jpg" alt="Cecília, Sofia e o Livro arrumando uma mala na biblioteca">
@@ -1130,7 +1130,7 @@
       <div class="footer-sub">Projetos Culturais e Literários</div>
     </div>
   </div>
-  <div class="footer-copy">© 2026 C&amp;S Projetos Culturais e Literários. Todos os direitos reservados.<br><span style="color:#E8C870;font-size:1.08em;line-height:2.1">Idealização e produção do site: Cíntia Menezes</span><span class="credito-musica" id="credito-musica"></span></div>
+  <div class="footer-copy">© <span id="ano-atual">2026</span> C&amp;S Projetos Culturais e Literários. Todos os direitos reservados.<br><span style="color:#E8C870;font-size:1.08em;line-height:2.1">Idealização e produção do site: Cíntia Menezes</span><span class="credito-musica" id="credito-musica"></span></div>
 </footer>
 
 <script>
@@ -1298,6 +1298,13 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('entrada')) abrir(false); });
   document.getElementById('entrar-com').focus({ preventScroll: true });
 })();
+</script>
+<script>
+/* Trocas com data marcada: 4 de janeiro de 2027, às 20h, e o ano do rodapé */
+(function(){ var d = new Date(), a = document.getElementById('ano-atual'), p = document.getElementById('trio-novidade');
+  if (a && d.getFullYear() > 2026) a.textContent = d.getFullYear();
+  if (p && d >= new Date(2027, 0, 4, 20, 0)) { p.textContent = 'A novidade chegou! Toda semana, os três têm uma história nova para contar. Venha com a gente.';
+    var c = document.createElement('p'); c.className = 'trio-texto'; c.style.cssText = 'font-size:15px;font-style:italic;color:#F8DC9A'; c.textContent = 'Personagens criados por Cíntia Menezes.'; p.after(c); } })();
 </script>
 </body>
 </html>
