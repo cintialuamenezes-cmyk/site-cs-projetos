@@ -1300,10 +1300,10 @@
 })();
 </script>
 <script>
-/* Trocas com data marcada: 4 de janeiro de 2027, às 20h, e o ano do rodapé */
+/* Trocas com data marcada: 4 de janeiro de 2027, às 12h, e o ano do rodapé */
 (function(){ var d = new Date(), a = document.getElementById('ano-atual'), p = document.getElementById('trio-novidade');
   if (a && d.getFullYear() > 2026) a.textContent = d.getFullYear();
-  if (p && d >= new Date(2027, 0, 4, 20, 0)) { p.textContent = 'A novidade chegou! Toda semana, os três têm uma história nova para contar. Venha com a gente.';
+  if (p && d >= new Date(2027, 0, 4, 12, 0)) { p.textContent = 'A novidade chegou! Toda semana, os três têm uma história nova para contar. Venha com a gente.';
     var c = document.createElement('p'); c.className = 'trio-texto'; c.style.cssText = 'font-size:15px;font-style:italic;color:#F8DC9A'; c.textContent = 'Personagens criados por Cíntia Menezes.'; p.after(c); } })();
 </script>
 </body>
