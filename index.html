@@ -734,19 +734,6 @@
     .qd-botao { display: inline-block; margin-top: 12px; background: linear-gradient(180deg, #F3DC94, #C9A43E); color: #3E0E17; text-decoration: none; padding: 15px 32px; border-radius: 40px; font-size: 15px; font-weight: 700; letter-spacing: .04em; transition: transform .3s; }
     .qd-botao:hover { transform: translateY(-2px); }
     @media (max-width: 820px) { #quem-despe-sua-alma { padding: 64px 24px; } .qd-grid { grid-template-columns: 1fr; gap: 40px; } .qd-midia { max-width: 260px; margin: 0 auto; } }
-    /* Retrospectiva 2026: aparece sozinha a partir de 29/12, 12h */
-    #retrospectiva { display: none; }
-    .retro #retrospectiva { display: block; position: relative; overflow: hidden; padding: 90px 60px; scroll-margin-top: 70px; background: linear-gradient(180deg, #F7F3EE 0%, #EFE5D3 100%); color: #2C2C2C; }
-    .rt-grid { display: grid; grid-template-columns: 1fr minmax(240px,340px); gap: 70px; align-items: center; max-width: 1000px; margin: 0 auto; }
-    #retrospectiva .section-tag { color: #8B6B1E; }
-    #retrospectiva h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px,4.2vw,50px); font-weight: 600; line-height: 1.1; color: #100E08; margin: 12px 0 8px; }
-    #retrospectiva h2 em { color: #8B6B1E; font-weight: 500; }
-    .rt-autora { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: #8B6B1E; margin-bottom: 22px; }
-    .rt-frase { font-family: 'Playfair Display', serif; font-style: italic; font-size: 21px; line-height: 1.45; color: #100E08; margin-bottom: 18px; }
-    .rt-texto { font-size: 16px; line-height: 1.75; color: #3A342A; margin-bottom: 16px; max-width: 540px; }
-    .rt-video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid rgba(201,164,62,.8); border-radius: 10px; background: #100E08; box-shadow: 0 26px 60px rgba(60,40,10,.28); }
-    .rt-dica { margin-top: 10px; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8B6B1E; }
-    @media (max-width: 820px) { .retro #retrospectiva { padding: 64px 24px; } .rt-grid { grid-template-columns: 1fr; gap: 40px; } .rt-midia { max-width: 280px; margin: 0 auto; order: 2; } }
     .renovacao { display: inline-block; margin: -8px 0 18px; padding: 6px 12px; border: 1px solid rgba(201,164,62,.6); border-radius: 30px; background: rgba(201,164,62,.12); color: #8B6B1E; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     #entrada.abrindo { pointer-events: none; }
     #entrada.abrindo .entrada-capa { transform: rotateY(-108deg); opacity: 0; }
@@ -772,8 +759,6 @@
 (function(){ var d = new Date(), m = d.getMonth(), q = location.search, f = (m === 11 || (m === 0 && d.getDate() <= 6)) && q.indexOf('casa') < 0;
   /* De 27 de dezembro a 6 de janeiro a festa vira de Ano Novo: contagem regressiva, fogos dourados e outra música */
   var a = f && ((m === 11 && d.getDate() >= 27) || m === 0); if (q.indexOf('anonovo') > -1) { f = a = true; } if (q.indexOf('natal') > -1) a = false;
-  /* Retrospectiva 2026: a partir de terça, 29/12, às 12h (teste: ?retro) */
-  if (d >= new Date(2026, 11, 29, 12, 0) || q.indexOf('retro') > -1) document.documentElement.classList.add('retro');
   if (f) document.documentElement.classList.add('festas'); if (a) document.documentElement.classList.add('ano-novo'); window.CS_FESTAS = f; window.CS_ANO = a; })();
 /* A capa aparece uma vez por dia, e nunca para quem chega por um link direto (#livro) */
 (function(){ var v = null; try { v = localStorage.getItem('cs-entrada'); } catch (e) {}
@@ -879,23 +864,6 @@
     <div class="virada-video">
       <video id="virada-video" src="trio-saindo-do-perfil.mp4" poster="trio-saindo-do-perfil.jpg" muted loop playsinline preload="metadata" aria-label="Cecília, Sofia e o Livro saindo do perfil da C&amp;S no Instagram"></video>
       <button type="button" class="virada-som" id="virada-som">Ouvir</button>
-    </div>
-  </div>
-</section>
-
-<section id="retrospectiva" aria-label="2026 em retrospectiva, por Cíntia Menezes">
-  <div class="rt-grid">
-    <div>
-      <span class="section-tag reveal">Retrospectiva</span>
-      <h2 class="reveal d1">2026, um ano de <em>histórias que ficaram</em></h2>
-      <p class="rt-autora reveal d1">Por Cíntia Menezes</p>
-      <p class="rt-frase reveal d2">Não parar. Avançar e evoluir.</p>
-      <p class="rt-texto reveal d2">Quem Despe sua Alma, as memórias do meu avô, Lauro Menezes. À Luz da Presença, da Ana Paula Wiegerinck. O nascimento da Cecília, da Sofia e do Livro. E a mesa cheia de novo, com os nossos infantis ganhando nova edição.</p>
-      <p class="rt-texto reveal d2">Aperte o play e veja como foi o nosso 2026, e o que já está no rascunho para 2027.</p>
-    </div>
-    <div class="rt-midia reveal">
-      <video id="retro-video" class="rt-video" src="retrospectiva-2026.mp4" poster="retrospectiva-2026.jpg" controls playsinline preload="none" aria-label="Vídeo de Cíntia Menezes: o ano de 2026 na C&amp;S Editora"></video>
-      <p class="rt-dica">Com som</p>
     </div>
   </div>
 </section>
@@ -1446,9 +1414,6 @@
   else v.play();
   b.addEventListener('click', function(){ if (v.muted) { v.muted = false; v.currentTime = 0; v.play(); b.textContent = 'Silenciar'; if (musica && !musica.paused) mbt.click(); } else { v.muted = true; b.textContent = 'Ouvir'; } });
 })();
-/* Retrospectiva: ao dar play, a música do site pausa */
-(function(){ var v = document.getElementById('retro-video'), m = document.getElementById('musica'), b = document.getElementById('musica-botao');
-  if (v) v.addEventListener('play', function(){ if (m && !m.paused && b) b.click(); }); })();
 /* Trocas com data marcada: 4 de janeiro de 2027, às 12h, e o ano do rodapé */
 (function(){ var d = new Date(), a = document.getElementById('ano-atual'), p = document.getElementById('trio-novidade');
   if (a && d.getFullYear() > 2026) a.textContent = d.getFullYear();
