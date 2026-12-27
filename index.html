@@ -692,6 +692,15 @@
     .luz { animation: luz-pisca 1.8s ease-in-out infinite; }
     .luz:nth-of-type(3n) { animation-delay: .6s; } .luz:nth-of-type(3n+1) { animation-delay: 1.2s; }
     @keyframes luz-pisca { 50% { opacity: .35; } }
+    .entrada-contagem { display: none; }
+    .ano-novo .entrada-contagem { display: block; font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 1.8vw, 18px); font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #EBD8C0; margin: -4px 0 22px; }
+    .ano-novo p.entrada-festa { font-size: clamp(42px, 8vw, 78px); background: linear-gradient(180deg, #FFF3DC 0%, #F3DC94 45%, #C9A43E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 30px rgba(243,220,148,.25); }
+    .ano-novo .entrada-centro h2 { margin-bottom: 26px; }
+    .fogo { position: absolute; z-index: 1; pointer-events: none; width: 160px; height: 160px; margin: -80px 0 0 -80px; opacity: 0; animation: fogo-estoura 3.6s ease-out infinite; }
+    .fogo i { position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; margin-left: -1px; transform-origin: 50% 0; background: linear-gradient(180deg, rgba(255,243,220,0), #F3DC94 70%, #FFF3DC); border-radius: 2px; }
+    @keyframes fogo-estoura { 0% { opacity: 0; transform: scale(.15); } 12% { opacity: 1; } 55% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12) translateY(14px); } }
+    .confete { position: absolute; top: -20px; z-index: 1; width: 7px; height: 12px; border-radius: 1px; opacity: .9; pointer-events: none; animation: confete-cai linear infinite; }
+    @keyframes confete-cai { 0% { transform: translate(0,0) rotate(0); } 100% { transform: translate(60px,110vh) rotate(720deg); } }
     #entrada.abrindo { pointer-events: none; }
     #entrada.abrindo .entrada-capa { transform: rotateY(-108deg); opacity: 0; }
     #musica-botao { position: fixed; left: 20px; bottom: 20px; z-index: 998; width: 52px; height: 52px; border-radius: 50%; border: 2px solid #C9A43E; background: #5A1221; color: #F3DC94; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); transition: transform .25s; }
@@ -701,7 +710,7 @@
     #musica-botao.tocando { animation: musica-pulsa 2.4s ease-in-out infinite; }
     @keyframes musica-pulsa { 50% { box-shadow: 0 4px 16px rgba(0,0,0,.25), 0 0 0 9px rgba(201,164,62,.22); } }
     @media (max-width: 640px) { #musica-botao { left: 14px; bottom: 16px; width: 46px; height: 46px; font-size: 19px; } #musica-botao::after { top: 20px; left: 8px; right: 8px; } .entrada-moldura { inset: 14px 14px 14px 40px; } .entrada-capa::before { width: 26px; } .entrada-centro { padding: 20px 34px 20px 58px; } }
-    @media (prefers-reduced-motion: reduce) { .luz, .entrada-selo img:first-child, .entrada-po, #musica-botao.tocando { animation: none; } #entrada.abrindo .entrada-capa { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .fogo, .confete { animation: none; display: none; } .luz, .entrada-selo img:first-child, .entrada-po, #musica-botao.tocando { animation: none; } #entrada.abrindo .entrada-capa { transform: none; } }
 
   </style>
 </head>
@@ -713,7 +722,10 @@
 
 <script>
 /* Roupa de festa: liga sozinha de 1º de dezembro a 6 de janeiro e sai sozinha depois */
-(function(){ var d = new Date(), m = d.getMonth(), f = (m === 11 || (m === 0 && d.getDate() <= 6)) && location.search.indexOf('casa') < 0; if (f) document.documentElement.classList.add('festas'); window.CS_FESTAS = f; })();
+(function(){ var d = new Date(), m = d.getMonth(), q = location.search, f = (m === 11 || (m === 0 && d.getDate() <= 6)) && q.indexOf('casa') < 0;
+  /* De 27 de dezembro a 6 de janeiro a festa vira de Ano Novo: contagem regressiva, fogos dourados e outra música */
+  var a = f && ((m === 11 && d.getDate() >= 27) || m === 0); if (q.indexOf('anonovo') > -1) { f = a = true; } if (q.indexOf('natal') > -1) a = false;
+  if (f) document.documentElement.classList.add('festas'); if (a) document.documentElement.classList.add('ano-novo'); window.CS_FESTAS = f; window.CS_ANO = a; })();
 /* A capa aparece uma vez por dia, e nunca para quem chega por um link direto (#livro) */
 (function(){ var v = null; try { v = localStorage.getItem('cs-entrada'); } catch (e) {}
   if (location.search.indexOf('capa') > -1 || (!location.hash && v !== new Date().toDateString())) document.documentElement.classList.add('com-entrada'); })();
@@ -724,7 +736,8 @@
     <svg class="entrada-festa" id="luzes" aria-hidden="true"></svg>
     <div class="entrada-centro">
       <div class="entrada-selo"><img src="selo-anel.png" alt=""><img src="selo-centro.png" alt="C&amp;S Editora: Do infantil ao clássico"></div>
-      <p class="entrada-festa">Boas festas!</p>
+      <p class="entrada-festa" id="festa-titulo">Boas festas!</p>
+      <p class="entrada-contagem" id="festa-contagem"></p>
       <h2>Toda memória merece virar história.</h2>
       <button type="button" class="entrada-botao" id="entrar-com">Abrir o livro</button>
       <button type="button" class="entrada-muda" id="entrar-sem">entrar sem música</button>
@@ -1268,20 +1281,33 @@
 (function(){
   var raiz = document.documentElement, tela = document.getElementById('entrada'), som = document.getElementById('musica'), bt = document.getElementById('musica-botao');
   var ALTO = .35, passo = null;
-  som.src = window.CS_FESTAS ? 'musica-festas.m4a' : 'musica-entrada.m4a';
+  som.src = window.CS_ANO ? 'musica-ano-novo.m4a' : (window.CS_FESTAS ? 'musica-festas.m4a' : 'musica-entrada.m4a');
   function marca(on){ bt.classList.toggle('tocando', on); bt.setAttribute('aria-pressed', on); bt.setAttribute('aria-label', on ? 'Desligar a música' : 'Ligar a música'); }
   function ligar(){ clearInterval(passo); som.volume = 0; var p = som.play(); marca(true); if (p) p.catch(function(){ marca(false); });
     passo = setInterval(function(){ som.volume = Math.min(ALTO, som.volume + .0125); if (som.volume >= ALTO) clearInterval(passo); }, 80); }
   function desligar(){ clearInterval(passo); som.pause(); marca(false); }
   var cr = document.getElementById('credito-musica');
-  if (cr && window.CS_FESTAS) cr.innerHTML = '<br>Música: “We Wish You a Merry Christmas”, Kevin MacLeod (incompetech.com), licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>';
+  if (cr && window.CS_ANO) cr.innerHTML = '<br>Música: “Auld Lang Syne”, U.S. Navy Band (domínio público)';
+  else if (cr && window.CS_FESTAS) cr.innerHTML = '<br>Música: “We Wish You a Merry Christmas”, Kevin MacLeod (incompetech.com), licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>';
   bt.addEventListener('click', function(){ som.paused ? ligar() : desligar(); });
   var voltar = false;
   document.addEventListener('visibilitychange', function(){ if (document.hidden) { voltar = !som.paused; if (voltar) som.pause(); } else if (voltar) { som.play(); } });
   if (!raiz.classList.contains('com-entrada')) { tela.remove(); return; }
   var capa = tela.querySelector('.entrada-capa');
   for (var i = 0; i < 26; i++) { var s = document.createElement('span'); s.className = 'entrada-po'; s.style.left = (Math.random() * 100) + '%'; s.style.animationDuration = (9 + Math.random() * 10) + 's'; s.style.animationDelay = (-Math.random() * 18) + 's'; s.style.transformOrigin = 'center'; capa.appendChild(s); }
-  if (window.CS_FESTAS) (function(){
+  if (window.CS_ANO) (function(){
+    var d = new Date(), t = document.getElementById('festa-titulo'), c = document.getElementById('festa-contagem');
+    var hoje = new Date(d.getFullYear(), d.getMonth(), d.getDate()), alvo = new Date(2027, 0, 1), falta = Math.round((alvo - hoje) / 864e5);
+    if (falta > 1) { t.textContent = 'Faltam ' + falta + ' dias'; c.textContent = 'para 2027'; }
+    else if (falta === 1) { t.textContent = 'É hoje!'; c.textContent = 'Último dia de 2026'; }
+    else { t.textContent = 'Feliz 2027!'; c.textContent = 'Que venham novas histórias'; }
+    var pos = [[14,22],[84,18],[24,74],[78,70],[50,12],[8,48],[92,46]];
+    pos.forEach(function(p, n){ var g = document.createElement('span'); g.className = 'fogo'; g.style.left = p[0] + '%'; g.style.top = p[1] + '%'; g.style.animationDelay = (n * .55) + 's'; g.style.animationDuration = (3.2 + (n % 3) * .5) + 's';
+      for (var k = 0; k < 14; k++) { var r = document.createElement('i'); r.style.transform = 'rotate(' + (k * 360 / 14) + 'deg)'; g.appendChild(r); } capa.appendChild(g); });
+    var cores = ['#F3DC94','#C9A43E','#FFF3DC','#E8C870','#B98A2E'];
+    for (var i = 0; i < 34; i++) { var e = document.createElement('span'); e.className = 'confete'; e.style.left = (Math.random() * 100) + '%'; e.style.background = cores[i % 5]; e.style.animationDuration = (7 + Math.random() * 7) + 's'; e.style.animationDelay = (-Math.random() * 14) + 's'; capa.appendChild(e); }
+  })();
+  else if (window.CS_FESTAS) (function(){
     var svg = document.getElementById('luzes'), L = window.innerWidth, vao = L < 700 ? 130 : 190, cores = ['#F7B52C','#E8344E','#19A974','#3FA7E0','#FFF3DC'], f = '', l = '', c = 0;
     for (var x = 0; x < L; x += vao) { f += 'M' + x + ' 8 Q' + (x + vao / 2) + ' 78 ' + (x + vao) + ' 8 ';
       for (var k = 1; k < 5; k++) { var t = k / 5, px = x + vao * t, py = 8 + 140 * t * (1 - t); l += '<g class="luz"><circle cx="' + px + '" cy="' + (py + 13) + '" r="15" fill="' + cores[c % 5] + '" opacity=".25"/><ellipse cx="' + px + '" cy="' + (py + 13) + '" rx="6" ry="9" fill="' + cores[c % 5] + '"/><rect x="' + (px - 3) + '" y="' + (py) + '" width="6" height="6" fill="#C9A43E"/></g>'; c++; } }
